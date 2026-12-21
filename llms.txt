@@ -1,0 +1,54 @@
+# @raiton/workflow
+
+Durable workflows for the Raiton framework: sagas, per-step compensation,
+durable timers, human tasks, definition versioning and replayable traces.
+
+## Quick reference
+
+- Package: `@raiton/workflow`
+- Plugin: `WorkflowPlugin` (`source/plugin.ts`), mounted through the Artifact
+  Bridge (`source/artifacts.ts`, `package.json#raiton.artifacts`).
+- Kernel: `createWorkflowKernel(config, {adapter, now, validateSecrets})` and
+  `WorkflowRuntime.configure/use/require/reset()`.
+- Default adapter: `MemoryWorkflowAdapter` (`name: "memory"`).
+- Secrets: `WORKFLOW_SIGNING_KEY`, `WORKFLOW_ENCRYPTION_KEY` (required when
+  the module is enabled; fail-closed).
+- Capabilities: `foundation`, `sagas`, `compensation`, `timers`,
+  `human-tasks`, `versioning`, `traces`. `sagas` requires `foundation`; all
+  other business capabilities require `sagas`.
+- Surfaces: REST `/workflows/*`, GraphQL `WorkflowQuery`/mutations, MCP server
+  `workflow` (`workflow.start`, `workflow.signal`, `workflow.status`,
+  `workflow.tasks`), CLI `raiton workflow init|start|inspect|doctor|generate`.
+
+## Minimal usage
+
+```ts
+import {createWorkflowKernel, MemoryWorkflowAdapter} from "@raiton/workflow"
+
+const kernel = createWorkflowKernel({
+  capabilities: ["foundation", "sagas", "compensation", "timers", "human-tasks", "versioning", "traces"],
+}, {adapter: new MemoryWorkflowAdapter(), validateSecrets: false})
+
+kernel.registerHandler("reserve", async () => ({id: "r1"}))
+kernel.registerHandler("release", async ({context}) => ({released: true}))
+await kernel.versioning.publish({
+  name: "order",
+  steps: [
+    {key: "reserve", action: "reserve", compensation: {action: "release"}},
+    {key: "charge", action: "charge"},
+  ],
+})
+const run = await kernel.sagas.start("order", {orderId: "o1"}, {actorId: "u1"})
+```
+
+## Errors
+
+See `docs/errors.md` (English) and `docs/errors.fr.md` (French). All public
+errors expose a stable `WORKFLOW_*` code and HTTP status.
+
+## Testing
+
+- `bun run typecheck`
+- `bun test tests`
+- Deterministic mode: inject `now` (clock) into the kernel and reuse a
+  `MemoryWorkflowAdapter` across restarts.

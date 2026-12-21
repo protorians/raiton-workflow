@@ -1,6 +1,6 @@
 {
   "name": "@raiton/workflow",
-  "version": "0.0.1",
+  "version": "0.1.0-beta.1",
   "description": "Durable workflows for the Raiton framework: sagas, compensation, timers, human tasks, versioning and traces.",
   "repository": {
     "type": "git",
@@ -13,18 +13,41 @@
   "type": "module",
   "main": "./source/index.ts",
   "types": "./source/index.ts",
+  "bin": {
+    "raiton-workflow": "source/bin/index.ts"
+  },
   "exports": {
-    ".": "./source/index.ts"
+    ".": "./source/index.ts",
+    "./core": "./source/index.ts",
+    "./contracts": "./source/cqrs/contracts.ts",
+    "./http/contracts": "./source/http/contracts.ts",
+    "./plugin": "./source/plugin.ts",
+    "./cli": "./source/bin/index.ts",
+    "./commands/*": "./source/commands/*.ts",
+    "./persistence": "./source/persistence/generator.ts",
+    "./adapters/file": "./source/adapters/file.ts",
+    "./mcp": "./source/mcp/server.ts"
+  },
+  "raiton": {
+    "cli": "./main.console.ts",
+    "artifacts": "./source/artifacts.ts"
   },
   "files": [
     "source",
+    "main.console.ts",
     "README.md",
     "README.fr.md",
-    "CHANGELOG.md"
+    "docs",
+    "CHANGELOG.md",
+    "llms.txt",
+    "AGENTS.md"
   ],
   "scripts": {
     "test": "bun test tests",
     "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "commander": "^14.0.2"
   },
   "devDependencies": {
     "@types/bun": "^1.4.2",
