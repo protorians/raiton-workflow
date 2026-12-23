@@ -1,5 +1,5 @@
 import "reflect-metadata"
-import {Every, Scheduler} from "raiton/framework"
+import {Every, Hookable, Scheduler} from "raiton/framework"
 import {Process, Processor, QUEUE_PROCESSOR_METADATA} from "raiton/queues"
 import type {ProcessorMetadataInterface} from "raiton/types"
 import {WorkflowRuntime} from "./kernel.ts"
@@ -17,6 +17,7 @@ function ProcessCompat(name: string) {
   }
 }
 
+@Hookable()
 @Scheduler({name: "raiton-workflow-maintenance"})
 export class WorkflowMaintenanceScheduler {
   @Every("15s", {name: "workflow:timers"})
@@ -34,6 +35,7 @@ export class WorkflowMaintenanceScheduler {
   }
 }
 
+@Hookable()
 @Processor("workflow-timers", {concurrency: 5, timeoutMs: 30_000})
 export class WorkflowTimerProcessor {
   @ProcessCompat("timer")
@@ -44,6 +46,7 @@ export class WorkflowTimerProcessor {
   }
 }
 
+@Hookable()
 @Processor("workflow-human-tasks", {concurrency: 5, timeoutMs: 30_000})
 export class WorkflowTaskProcessor {
   @ProcessCompat("task-decision")

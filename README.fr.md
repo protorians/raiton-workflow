@@ -5,7 +5,7 @@
 > Sagas, compensation, timers, tâches humaines, versioning et traces.
 
 **Famille** : Application Services & DX  
-**Framework cible** : Raiton `6.22.0-beta.48`
+**Framework cible** : Raiton `6.23.2-beta.51`
 
 ## Rôle
 

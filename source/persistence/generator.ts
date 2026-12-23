@@ -185,7 +185,7 @@ function adapterBody(entities: CanonicalEntity[]): string {
     "  }",
     "  return {",
     "    name: \"generated\",",
-    "    version: \"0.0.1\",",
+    "    version: \"0.1.0-beta.2\",",
     "    capabilities: [\"foundation\", \"sagas\", \"compensation\", \"timers\", \"human-tasks\", \"versioning\", \"traces\"],",
     "    transaction: (fn: any) => db.transaction(fn),",
     "  } as any",

@@ -66,7 +66,7 @@ class JsonFileRepository<T extends BaseRecord> extends MemoryRepository<T> {
  */
 export class JsonFileWorkflowAdapter implements WorkflowAdapter {
   readonly name = "json-file"
-  readonly version = "0.0.1"
+  readonly version = "0.1.0-beta.2"
   readonly capabilities: CapabilityId[] = [...CAPABILITIES]
 
   readonly definitions: JsonFileRepository<WorkflowDefinition>

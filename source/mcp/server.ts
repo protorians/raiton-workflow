@@ -1,5 +1,5 @@
 import "reflect-metadata"
-import {McpArg, McpServer, McpTool} from "raiton/framework"
+import {Hookable, McpArg, McpServer, McpTool} from "raiton/framework"
 import {WorkflowRuntime} from "../kernel.ts"
 import type {WorkflowOperationContext} from "../types.ts"
 
@@ -16,9 +16,10 @@ function ctxOf(actorId?: string, tenantId?: string, correlationId?: string): Wor
  * service as the REST and GraphQL surfaces. Scopes and rate limiting are
  * enforced by Raiton before the method runs.
  */
+@Hookable()
 @McpServer({
   name: "workflow",
-  version: "0.0.1",
+  version: "0.1.0-beta.2",
   description: "Durable workflows, sagas, timers and human tasks.",
   path: "/mcp/workflow",
   rateLimitPerMinute: 60,

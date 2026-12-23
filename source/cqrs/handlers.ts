@@ -1,4 +1,5 @@
 import {CommandHandler, QueryHandler} from "raiton/cqrs"
+import {Hookable} from "raiton/framework"
 import {WorkflowRuntime, type WorkflowKernel} from "../kernel.ts"
 import type {WorkflowOperationContext} from "../types.ts"
 import * as C from "./contracts.ts"
@@ -16,6 +17,7 @@ function ctxOf(payload: Record<string, any>): WorkflowOperationContext {
   }
 }
 
+@Hookable()
 @CommandHandler(C.PublishDefinitionCommand)
 export class PublishDefinitionHandler {
   async handle(message: any) {
@@ -23,6 +25,7 @@ export class PublishDefinitionHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.StartWorkflowCommand)
 export class StartWorkflowHandler {
   async handle(message: any) {
@@ -34,6 +37,7 @@ export class StartWorkflowHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.SignalWorkflowCommand)
 export class SignalWorkflowHandler {
   async handle(message: any) {
@@ -41,6 +45,7 @@ export class SignalWorkflowHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.ResumeWorkflowCommand)
 export class ResumeWorkflowHandler {
   async handle(message: any) {
@@ -48,6 +53,7 @@ export class ResumeWorkflowHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.CancelWorkflowCommand)
 export class CancelWorkflowHandler {
   async handle(message: any) {
@@ -55,6 +61,7 @@ export class CancelWorkflowHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.MigrateWorkflowCommand)
 export class MigrateWorkflowHandler {
   async handle(message: any) {
@@ -62,6 +69,7 @@ export class MigrateWorkflowHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.DecideTaskCommand)
 export class DecideTaskHandler {
   async handle(message: any) {
@@ -73,6 +81,7 @@ export class DecideTaskHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.AssignTaskCommand)
 export class AssignTaskHandler {
   async handle(message: any) {
@@ -80,6 +89,7 @@ export class AssignTaskHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.GetWorkflowRunQuery)
 export class GetWorkflowRunHandler {
   async handle(message: any) {
@@ -87,6 +97,7 @@ export class GetWorkflowRunHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.InspectWorkflowRunQuery)
 export class InspectWorkflowRunHandler {
   async handle(message: any) {
@@ -94,6 +105,7 @@ export class InspectWorkflowRunHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ListWorkflowRunsQuery)
 export class ListWorkflowRunsHandler {
   async handle(message: any) {
@@ -107,6 +119,7 @@ export class ListWorkflowRunsHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ReplayWorkflowRunQuery)
 export class ReplayWorkflowRunHandler {
   async handle(message: any) {
@@ -114,6 +127,7 @@ export class ReplayWorkflowRunHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ListWorkflowTasksQuery)
 export class ListWorkflowTasksHandler {
   async handle(message: any) {
@@ -128,6 +142,7 @@ export class ListWorkflowTasksHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ListWorkflowTimersQuery)
 export class ListWorkflowTimersHandler {
   async handle(message: any) {
@@ -139,6 +154,7 @@ export class ListWorkflowTimersHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ListWorkflowDefinitionsQuery)
 export class ListWorkflowDefinitionsHandler {
   async handle(message: any) {

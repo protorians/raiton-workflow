@@ -52,7 +52,7 @@ export abstract class WorkflowDomainCommand extends RaitonCommand {
 export class InitCommand extends WorkflowDomainCommand {
   readonly name = "init"
   readonly description = "Configure @raiton/workflow dans une application Raiton"
-  readonly version = "0.0.1"
+  readonly version = "0.1.0-beta.2"
 
   register(): void {
     this.cli.command("init")
@@ -75,7 +75,7 @@ export class InitCommand extends WorkflowDomainCommand {
 export class StartCommand extends WorkflowDomainCommand {
   readonly name = "start"
   readonly description = "Démarre un workflow avec une entrée validée"
-  readonly version = "0.0.1"
+  readonly version = "0.1.0-beta.2"
 
   register(): void {
     this.cli.command("start")
@@ -96,7 +96,7 @@ export class StartCommand extends WorkflowDomainCommand {
 export class InspectCommand extends WorkflowDomainCommand {
   readonly name = "inspect"
   readonly description = "Inspecte une exécution, ses étapes et compensations"
-  readonly version = "0.0.1"
+  readonly version = "0.1.0-beta.2"
 
   register(): void {
     this.cli.command("inspect")
@@ -111,7 +111,7 @@ export class InspectCommand extends WorkflowDomainCommand {
 export class DoctorCommand extends WorkflowDomainCommand {
   readonly name = "doctor"
   readonly description = "Diagnostique les définitions, timers et tâches bloquées"
-  readonly version = "0.0.1"
+  readonly version = "0.1.0-beta.2"
 
   register(): void {
     this.cli.command("doctor")
@@ -127,7 +127,7 @@ export class DoctorCommand extends WorkflowDomainCommand {
 export class GenerateCommand extends WorkflowDomainCommand {
   readonly name = "generate"
   readonly description = "Génère les artefacts de persistance ORM-agnostiques"
-  readonly version = "0.0.1"
+  readonly version = "0.1.0-beta.2"
 
   register(): void {
     this.cli.command("generate")
@@ -148,7 +148,7 @@ const DOMAIN_COMMANDS = [InitCommand, StartCommand, InspectCommand, DoctorComman
 export default class WorkflowCommand extends WorkflowDomainCommand {
   readonly name = "workflow"
   readonly description = "Workflows durables (@raiton/workflow)"
-  readonly version = "0.0.1"
+  readonly version = "0.1.0-beta.2"
 
   register(): void {
     const workflow = this.workflowParent

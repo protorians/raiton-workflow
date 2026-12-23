@@ -30,7 +30,7 @@ describe("WorkflowPlugin", () => {
     expect(kernel.adapter.name).toBe("memory")
     const health = await workflowHealth(kernel)
     expect(health.adapter).toBe("memory")
-    expect(health.adapterVersion).toBe("0.0.1")
+    expect(health.adapterVersion).toBe("0.1.0-beta.2")
     expect(health.capabilities).toEqual([...ALL_CAPABILITIES])
     expect(health.checks.some(check => check.name.startsWith("secret:"))).toBe(true)
     expect(health.checks.find(check => check.name === "secret:WORKFLOW_SIGNING_KEY")?.status).toBe("pass")

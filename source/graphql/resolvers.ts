@@ -3,6 +3,7 @@ import {Arg, GqlContext, GqlCurrentUser, Mutation, Query, Resolver} from "raiton
 import {Authenticate} from "raiton/auth"
 import {t} from "raiton/contracts"
 import type {AuthPrincipal} from "raiton/types"
+import {Hookable} from "raiton/framework"
 import {WorkflowRuntime} from "../kernel.ts"
 import {requestContext} from "../controllers/workflow.controller.ts"
 
@@ -21,6 +22,7 @@ function principalId(principal: AuthPrincipal | null): string {
  * Optional GraphQL surface. Every field delegates to the same service and
  * guards as REST, without duplicating business rules.
  */
+@Hookable()
 @Resolver("WorkflowQuery")
 @Authenticate("jwt")
 export class WorkflowGraphQLResolver {
